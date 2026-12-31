@@ -5,6 +5,7 @@ interface Translation {
   posts: string
   tags: string
   about: string
+  portfolio: string
   tagsDescription: string
   toc: string
   search: string
@@ -23,10 +24,11 @@ export const ui: Record<'en' | 'pt', Translation> = {
     title: 'Thiago Colman',
     subtitle: 'Notes on software, learning, and everyday life',
     description:
-      "Thiago Colman's personal blog about software engineering, AI, books, learning, faith, and the everyday questions that connect them.",
+      'Thiago Colman\'s personal blog about software engineering, AI, books, learning, faith, and the everyday questions that connect them.',
     posts: 'Posts',
     tags: 'Tags',
     about: 'About',
+    portfolio: 'Portfolio',
     tagsDescription:
       'Browse the archive by topic, from software engineering and AI to books, learning, faith, and personal reflections.',
     toc: 'Table of Contents',
@@ -48,6 +50,7 @@ export const ui: Record<'en' | 'pt', Translation> = {
     posts: 'Artigos',
     tags: 'Tags',
     about: 'Sobre',
+    portfolio: 'Portfólio',
     tagsDescription:
       'Explore o arquivo por assunto: engenharia de software, inteligência artificial, livros, aprendizado, fé e reflexões pessoais.',
     toc: 'Sumário',
@@ -62,4 +65,3 @@ export const ui: Record<'en' | 'pt', Translation> = {
     searchClose: 'Fechar busca',
   },
 }
-

@@ -31,9 +31,16 @@ function getNavItemClass(isActive: boolean) {
 }
 
 const navItems = [
-  { href: '/', label: currentUI.posts ?? 'Artigos', active: isArticlesActive },
-  { href: '/tags/', label: currentUI.tags ?? 'Tags', active: isTag },
-  { href: '/about/', label: currentUI.about ?? 'Sobre', active: isAbout },
+  { href: getLocalizedPath('/'), label: currentUI.posts ?? 'Artigos', active: isArticlesActive },
+  { href: getLocalizedPath('/tags/'), label: currentUI.tags ?? 'Tags', active: isTag },
+  { href: getLocalizedPath('/about/'), label: currentUI.about ?? 'Sobre', active: isAbout },
+  {
+    href: currentLang === 'en'
+      ? 'https://portfolio.thiagocolman.com/'
+      : 'https://portfolio.thiagocolman.com.br/',
+    label: currentUI.portfolio ?? 'Portfolio',
+    active: false,
+  },
 ]
 ---
 
@@ -83,7 +90,7 @@ const navItems = [
       {navItems.map(item => (
         <li>
           <a
-            href={getLocalizedPath(item.href)}
+            href={item.href}
             class={getNavItemClass(item.active)}
             aria-current={item.active ? 'page' : undefined}
           >
