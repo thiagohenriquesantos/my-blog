@@ -5,16 +5,19 @@ import { getCollection, render } from 'astro:content'
 import Comment from '@/components/Comment/Index.astro'
 import PostDate from '@/components/PostDate.astro'
 import TagList from '@/components/TagList.astro'
+import BlogPosting from '@/components/schema/BlogPosting.astro'
 import BackButton from '@/components/Widgets/BackButton.astro'
 import TOC from '@/components/Widgets/TOC.astro'
-import { allLocales, defaultLocale } from '@/config'
+import { allLocales, base, defaultLocale, themeConfig } from '@/config'
 import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
+import { getPostPath } from '@/i18n/path'
 import Layout from '@/layouts/Layout.astro'
-import { checkPostSlugDuplication, getPostSlug } from '@/utils/content'
+import { checkPostSlugDuplication, getAllTags, getPostSlug } from '@/utils/content'
 import { getPostDescription } from '@/utils/description'
 
 export async function getStaticPaths() {
   const posts: CollectionEntry<'posts'>[] = await getCollection('posts')
+  const availablePosts = posts.filter(post => import.meta.env.DEV || !post.data.draft)
 
   // Check if there are duplicate post slugs
   const duplicates = await checkPostSlugDuplication(posts)
@@ -72,15 +75,22 @@ export async function getStaticPaths() {
   
   // Step 2: Build slugToLangs map
   const slugToLangsMap = new Map<string, Set<Language>>()
+  const slugToPathsMap = new Map<string, Partial<Record<Language, string>>>()
   
   for (const [, postGroup] of postGroups) {
     // Collect all languages in this group
     const supportedLangs = new Set<Language>()
     const allSlugs = new Set<string>()
+    const localizedPaths: Partial<Record<Language, string>> = {}
     
     for (const post of postGroup) {
       const postLang = (post.data.lang || defaultLocale) as Language
-      supportedLangs.add(postLang)
+      if (post.data.lang) {
+        supportedLangs.add(postLang)
+      }
+      else {
+        allLocales.forEach(lang => supportedLangs.add(lang as Language))
+      }
       
       // Add the slug for this post's language
       const slug = getPostSlug(post, postLang)
@@ -103,6 +113,24 @@ export async function getStaticPaths() {
         slugToLangsMap.get(slug)!.add(lang)
       }
     }
+
+    const availableGroupPosts = postGroup.filter(post => import.meta.env.DEV || !post.data.draft)
+    for (const post of availableGroupPosts) {
+      if (post.data.lang) {
+        const lang = post.data.lang as Language
+        localizedPaths[lang] = getPostPath(getPostSlug(post, lang), lang)
+      }
+      else {
+        for (const lang of allLocales) {
+          const locale = lang as Language
+          localizedPaths[locale] ??= getPostPath(getPostSlug(post, locale), locale)
+        }
+      }
+    }
+
+    for (const slug of allSlugs) {
+      slugToPathsMap.set(slug, localizedPaths)
+    }
   }
 
   // Convert the map to a sorted record for the component props
@@ -113,16 +141,17 @@ export async function getStaticPaths() {
   }
   // >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-  return allLocales.flatMap(lang => posts
-    // Show drafts in dev mode only
-    .filter(post => import.meta.env.DEV || !post.data.draft)
+  return allLocales.flatMap(lang => availablePosts
     // Match current language or universal posts
     .filter(post => post.data.lang === lang || post.data.lang === '')
     .map((post) => {
       const slug = getPostSlug(post, lang as Language)
+      const alternatePaths = slugToPathsMap.get(slug) ?? {}
+      const supportedLangs = (slugToLangs[slug] ?? [])
+        .filter(locale => Boolean(alternatePaths[locale]))
       return {
         params: { lang: getLangRouteParam(lang), slug },
-        props: { post, supportedLangs: slugToLangs[slug] },
+        props: { post, supportedLangs, alternatePaths },
       }
     }),
   )
@@ -131,22 +160,40 @@ export async function getStaticPaths() {
 interface Props {
   post: CollectionEntry<'posts'>
   supportedLangs: Language[]
+  alternatePaths: Partial<Record<Language, string>>
 }
 
-const { post, supportedLangs } = Astro.props
+const { post, supportedLangs, alternatePaths } = Astro.props
 const currentLang = getLangFromLocale(Astro.currentLocale)
 const slug = getPostSlug(post, currentLang)
 const description = getPostDescription(post, 'meta')
+const availableTags = await getAllTags(currentLang)
+const postTags = post.data.tags?.filter(tag => availableTags.includes(tag)) ?? []
+const siteURL = themeConfig.site.url
+const postImage = new URL(`${base}/og/${post.id}.png`, siteURL).toString()
+const canonicalURL = new URL(Astro.url.pathname, siteURL).toString()
+const authorURL = new URL(`${base}/about/`, siteURL).toString()
 const { Content, headings, remarkPluginFrontmatter } = await render(post)
 ---
 
 <Layout
   title={post.data.title}
   description={description}
-  image={`https://thiagocolman.com/og/${post.id}.png`}
+  image={postImage}
   articleDate={post.data.published.toISOString()}
   supportedLangs={supportedLangs}
+  {alternatePaths}
 >
+  <BlogPosting
+    headline={post.data.title}
+    description={description}
+    datePublished={post.data.published.toISOString()}
+    dateModified={post.data.updated?.toISOString()}
+    author={{ name: 'Thiago Colman', url: authorURL }}
+    image={postImage}
+    url={canonicalURL}
+    tags={post.data.tags}
+  />
   <article class="heti" data-pagefind-body data-pagefind-filter={`lang:${currentLang}`}>
     <div class="relative">
       <!-- Go Back Button On Desktop -->
@@ -183,10 +230,10 @@ const { Content, headings, remarkPluginFrontmatter } = await render(post)
       <!-- Copyright -->
       <div id="post-copyright" />
       <!-- Tag List -->
-      {post.data.tags?.length > 0 && (
+      {postTags.length > 0 && (
         <div class="mt-12.6 uno-decorative-line" />
         <TagList
-          tags={post.data.tags}
+          tags={postTags}
           lang={currentLang}
         />
       )}

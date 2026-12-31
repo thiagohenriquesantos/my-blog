@@ -3,46 +3,16 @@ lang: pt
 title: Sobre Mim
 ---
 
-# Olá, eu sou o Thiago Colman 👋
+# Sou Thiago Colman, engenheiro de software e moro no Brasil.
 
-Sou Desenvolvedor Full Stack apaixonado por construir produtos digitais escaláveis, organizados e elegantes.
+Há mais de sete anos trabalho com desenvolvimento de software em áreas como fintech, pagamentos digitais, automação de documentos e analytics financeiro.
 
-Ao longo da minha trajetória, atuei em plataformas web, produtos SaaS e sistemas corporativos, sempre com foco em arquitetura limpa, performance e sustentabilidade de longo prazo. Gosto de transformar problemas complexos de negócio em soluções simples, eficientes e confiáveis.
+Minha trajetória passa tanto pelo frontend quanto pelo backend. Minha experiência mais recente está concentrada no frontend, especialmente com React e TypeScript, mas também trabalhei bastante com Ruby, Rails, Sinatra, PHP e Python. Na prática, essas áreas se misturam muito mais do que os títulos dos cargos fazem parecer.
 
-## 🚀 O que eu faço
+Software faz parte da minha vida, mas este blog não se limita ao trabalho. Aqui reúno assuntos sobre os quais gosto de pensar e escrever. Falo sobre engenharia de software e arquitetura, mas também sobre inteligência artificial e como ela muda nossa maneira de pensar, trabalhar e aprender.
 
-- Desenvolvimento de aplicações full stack
-- Construção de backends escaláveis
-- Criação de interfaces modernas e responsivas
-- Evolução e refatoração de sistemas legados
-- Colaboração com times remotos internacionais
+Livros, criatividade, atenção e disciplina são interesses recorrentes. Fé, cultura e perguntas sobre o sentido das coisas também aparecem por aqui. São assuntos diferentes, e não vejo necessidade de encaixar tudo em uma única categoria.
 
-Tecnologias que utilizo com frequência:
+Escrever me ajuda a organizar as ideias. É uma maneira de desacelerar, questionar algumas certezas e perceber quando ainda não tenho uma resposta. Alguns textos são explicações práticas sobre coisas que aprendi. Outros são reflexões sobre perguntas que não têm respostas tão simples.
 
-- **Ruby on Rails**
-- **React / JavaScript / TypeScript**
-- APIs REST e integrações
-- Bancos de dados relacionais (SQL)
-- Deploy em ambientes cloud
-
-## 🧠 Como eu penso
-
-Valorizo:
-
-- Código limpo e legível
-- Comunicação clara
-- Decisões técnicas orientadas ao negócio
-- Evolução contínua
-- Senso de dono
-
-Acredito que software de qualidade vai além de escrever código — envolve entender o contexto do negócio, os usuários e o impacto de longo prazo de cada decisão técnica.
-
-## 🌎 Além do código
-
-Tenho grande interesse por tecnologia, estratégia de produto, tipografia e experiências digitais bem construídas.
-
-Este blog é um espaço para compartilhar aprendizados sobre engenharia de software, arquitetura, produtividade e reflexões da minha jornada profissional.
-
----
-
-Se você está construindo algo relevante e precisa de um engenheiro comprometido, vamos conversar.
+Se você chegou por um texto sobre software, comece por ele. Se veio por outro assunto, siga por esse caminho também. Leia, discorde ou me escreva. Gosto quando a conversa continua depois do texto.

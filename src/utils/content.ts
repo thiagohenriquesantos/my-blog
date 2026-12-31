@@ -261,7 +261,7 @@ export const getPostsByTag = memoize(_getPostsByTag)
 async function _getTagSupportedLangs(tag: string): Promise<Language[]> {
   const posts = await getCollection(
     'posts',
-    ({ data }) => !data.draft,
+    ({ data }) => import.meta.env.DEV || !data.draft,
   )
   const { allLocales } = await import('@/config')
 

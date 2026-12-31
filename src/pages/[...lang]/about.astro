@@ -11,6 +11,13 @@ export async function getStaticPaths() {
 }
 
 const currentLang = getLangFromLocale(Astro.currentLocale)
+const pageTitle = currentLang === 'pt'
+  ? 'Sobre Thiago Colman | Tecnologia, Ideias e Aprendizado'
+  : 'About Thiago Colman | Software, Ideas & Learning'
+const pageDescription = currentLang === 'pt'
+  ? 'Thiago Colman escreve sobre engenharia de software, inteligência artificial, livros, aprendizado, fé e ideias ligadas à vida cotidiana.'
+  : 'Thiago Colman writes about software engineering, AI, books, learning, faith, and ideas connecting technology with everyday life.'
+
 // Get about page content with different language
 const allAboutEntries = await getCollection('about')
 const aboutEntry = allAboutEntries.find(entry => entry.data.lang === currentLang)
@@ -18,7 +25,7 @@ const aboutEntry = allAboutEntries.find(entry => entry.data.lang === currentLang
 const { Content } = aboutEntry ? await render(aboutEntry) : { Content: null }
 ---
 
-<Layout>
+<Layout title={pageTitle} description={pageDescription}>
   <!-- Decorative Line -->
   <div class="uno-decorative-line" />
   <!-- About Page Content -->

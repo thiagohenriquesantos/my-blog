@@ -31,25 +31,27 @@ const blogPostingSchema = {
   "headline": headline,
   "description": description,
   "datePublished": datePublished,
-  "dateModified": dateModified || datePublished,
+  ...(dateModified ? { "dateModified": dateModified } : {}),
   "author": {
     "@type": "Person",
     "name": author.name,
-    "url": author.url || "https://thiagocolman.com"
+    "url": author.url || "https://www.thiagocolman.com/"
   },
   "image": image,
   "url": url,
   "publisher": {
     "@type": "Person",
     "name": "Thiago Colman",
-    "url": "https://thiagocolman.com"
+    "url": "https://www.thiagocolman.com/"
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": url
   },
-  "keywords": tags.join(", ")
+  ...(tags.length > 0 ? { "keywords": tags.join(", ") } : {}),
 }
+
+const jsonLd = JSON.stringify(blogPostingSchema).replace(/</g, '\\u003c')
 ---
 
-<script type="application/ld+json" is:inline set:html={JSON.stringify(blogPostingSchema)}></script>
+<script type="application/ld+json" is:inline set:html={jsonLd}></script>

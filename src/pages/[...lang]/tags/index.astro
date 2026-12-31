@@ -2,6 +2,7 @@
 import TagList from '@/components/TagList.astro'
 import { allLocales } from '@/config'
 import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
+import { ui } from '@/i18n/ui'
 import Layout from '@/layouts/Layout.astro'
 import { getAllTags } from '@/utils/content'
 
@@ -13,11 +14,16 @@ export async function getStaticPaths() {
 
 const currentLang = getLangFromLocale(Astro.currentLocale)
 const allTags = await getAllTags(currentLang)
+const currentUI = ui[currentLang as keyof typeof ui]
 ---
 
-<Layout>
+<Layout
+  title={`${currentUI.tags} | ${currentUI.title}`}
+  description={currentUI.tagsDescription}
+>
   <!-- Decorative Line -->
   <div class="uno-decorative-line" />
+  <h1>{currentUI.tags}</h1>
   <!-- Tag List -->
   <TagList
     tags={allTags}

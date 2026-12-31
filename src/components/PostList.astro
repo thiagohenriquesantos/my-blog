@@ -26,7 +26,7 @@ const isHome = isHomePage(Astro.url.pathname)
       <li class:list={['post-list__item', isHome ? 'post-list__item--home' : '']}>
         <div class="post-list__heading-row">
           {/* post title */}
-          <h3 class="post-list__title">
+          <h2 class="post-list__title">
             <a
               class="post-list__link cjk:tracking-wide"
               href={getPostPath(slug, lang)}
@@ -43,7 +43,7 @@ const isHome = isHomePage(Astro.url.pathname)
                 fill="currentColor"
               />
             )}
-          </h3>
+          </h2>
 
           {/* desktop post time */}
           <div class="post-list__meta post-list__meta--desktop">

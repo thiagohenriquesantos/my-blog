@@ -3,47 +3,16 @@ lang: en
 title: About Me
 ---
 
-# Hi, I'm Thiago Colman 👋
+# I'm Thiago Colman, a software engineer based in Brazil.
 
-I'm a Full Stack Software Engineer passionate about building scalable, well-structured, and elegant digital products.
+For more than seven years, I've worked on software across fintech, digital payments, document automation, and financial analytics.
 
-Over the years, I've worked on web platforms, SaaS products, and business systems — always focusing on clean architecture, performance, and long-term maintainability. I enjoy transforming complex business problems into simple, efficient, and reliable solutions.
+My work has taken me between frontend and backend engineering. Most of my recent experience is in frontend development, especially React and TypeScript, but I've also spent a good part of my career working with Ruby, Rails, Sinatra, PHP, and Python. In practice, these areas often overlap more than job titles suggest.
 
-## 🚀 What I Do
+Software is a big part of my life, but this blog isn't limited to work. It's a place for the subjects I keep coming back to. I write about software engineering and architecture, but also about AI and how it changes the way we think, work, and learn.
 
-- Design and build full stack applications
-- Develop scalable backend systems
-- Create modern, responsive front-end interfaces
-- Improve legacy systems with better architecture
-- Collaborate with international remote teams
+Books, creativity, attention, and discipline are recurring interests. So are faith, culture, and questions about meaning. These subjects may seem unrelated at first, but I enjoy exploring them without having to fit everything into a single category.
 
-My technical stack often includes:
+Writing helps me organize my thoughts. It makes me slow down, question my assumptions, and sometimes realize that I haven't figured something out yet. Some posts are practical explanations of things I've learned. Others are reflections on questions that don't have easy answers.
 
-- **Ruby on Rails**
-- **React / JavaScript / TypeScript**
-- REST APIs & integrations
-- SQL & relational databases
-- Cloud-based deployments
-
-## 🧠 How I Think
-
-I value:
-
-- Clean and readable code
-- Clear communication
-- Business-driven engineering decisions
-- Continuous improvement
-- Ownership and responsibility
-
-I believe great software is not just about writing code — it's about understanding the business context, the users, and the long-term impact of every technical decision.
-
-## 🌎 Beyond Code
-
-I'm based in Brazil and collaborate with global teams.  
-I’m deeply interested in technology, product strategy, typography, and thoughtful digital experiences.
-
-This blog is where I share insights about software engineering, architecture, productivity, and lessons learned throughout my journey.
-
----
-
-If you're building something meaningful and need a reliable engineer — let's connect.
+If you came here for software, start there. If another subject brought you here, follow that thread instead. Read, disagree, or send me a message. I enjoy conversations that continue beyond the page.

@@ -11,16 +11,32 @@ interface Props {
   description?: string
   image?: string
   articleDate?: string
+  supportedLangs?: Language[]
+  alternatePaths?: Partial<Record<Language, string>>
+  noindex?: boolean
 }
 
 // Props and Language
-const { title: pageTitle, description: pageDescription, image: pageImage, articleDate } = Astro.props
+const {
+  title: pageTitle,
+  description: pageDescription,
+  image: pageImage,
+  articleDate,
+  supportedLangs,
+  alternatePaths,
+  noindex = false,
+} = Astro.props
 const { currentLang } = getPageInfo(Astro.url.pathname)
 const currentUI = ui[currentLang as keyof typeof ui] ?? {}
 
 // Generate Canonical URL and localized alternate links
 const canonicalURL = getCanonicalUrl(Astro.url.pathname, Astro.url.origin)
-const alternateLinks = getAlternateLinks(Astro.url.pathname, Astro.url.origin)
+const alternateLinks = getAlternateLinks(
+  Astro.url.pathname,
+  Astro.url.origin,
+  supportedLangs,
+  alternatePaths,
+)
 const xDefaultHref = alternateLinks.find(link => link.lang === defaultLocale)?.href ?? canonicalURL
 const ogLocale = getOgLocale(getPageInfo(Astro.url.pathname).currentLang)
 
@@ -56,6 +72,7 @@ const finalImage = pageImage || (postSlug
 <!-- Basic Info -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+{noindex && <meta name="robots" content="noindex,follow" />}
 {favicon.toLowerCase().endsWith('.svg') && <link rel="icon" type="image/svg+xml" href={`${base}${favicon}`} />}
 {favicon.toLowerCase().endsWith('.png') && <link rel="icon" type="image/png" href={`${base}${favicon}`} />}
 {favicon.toLowerCase().endsWith('.ico') && <link rel="icon" type="image/x-icon" href={`${base}${favicon}`} />}

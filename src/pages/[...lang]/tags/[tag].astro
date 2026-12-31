@@ -3,6 +3,7 @@ import PostList from '@/components/PostList.astro'
 import TagList from '@/components/TagList.astro'
 import { allLocales } from '@/config'
 import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
+import { ui } from '@/i18n/ui'
 import Layout from '@/layouts/Layout.astro'
 import { getAllTags, getPostsByTag, getTagSupportedLangs } from '@/utils/content'
 
@@ -26,11 +27,20 @@ const currentLang = getLangFromLocale(Astro.currentLocale)
 const posts = await getPostsByTag(tag, currentLang)
 const allTags = await getAllTags(currentLang)
 const supportedLangs = await getTagSupportedLangs(tag)
+const currentUI = ui[currentLang as keyof typeof ui]
+const pageDescription = currentLang === 'pt'
+  ? `Artigos e reflexões sobre ${tag} no blog pessoal de Thiago Colman.`
+  : `Posts and reflections about ${tag} on Thiago Colman's personal blog.`
 ---
 
-<Layout supportedLangs={supportedLangs}>
+<Layout
+  title={`${tag} | ${currentUI.tags} | ${currentUI.title}`}
+  description={pageDescription}
+  supportedLangs={supportedLangs}
+>
   <!-- Decorative Line -->
   <div class="uno-decorative-line" />
+  <h1>{tag}</h1>
   <!-- Tag List -->
   <TagList
     tags={allTags}

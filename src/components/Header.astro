@@ -40,14 +40,29 @@ const navItems = [
 <header class="site-header">
   <div class="site-header__top">
     <div class="site-header__brand">
-      <a
-        class="site-title"
-        href={getLocalizedPath('/')}
-        transition:name={`site-title-${currentLang}`}
-        data-disable-theme-toggle-transition
-      >
-        {headerTitle}
-      </a>
+      {isHome
+        ? (
+            <h1 class="site-title">
+              <a
+                class="site-title__link"
+                href={getLocalizedPath('/')}
+                transition:name={`site-title-${currentLang}`}
+                data-disable-theme-toggle-transition
+              >
+                {headerTitle}
+              </a>
+            </h1>
+          )
+        : (
+            <a
+              class="site-title"
+              href={getLocalizedPath('/')}
+              transition:name={`site-title-${currentLang}`}
+              data-disable-theme-toggle-transition
+            >
+              {headerTitle}
+            </a>
+          )}
     </div>
 
     <div class="site-header__utilities" aria-label="Site utilities">
@@ -93,6 +108,7 @@ const navItems = [
   }
 
   .site-title {
+    margin: 0;
     font-family: var(--font-serif);
     font-weight: 620;
     letter-spacing: 0;
@@ -102,6 +118,11 @@ const navItems = [
     line-height: var(--leading-tight);
     transition: opacity 0.2s ease, color 0.2s ease;
     white-space: nowrap;
+  }
+
+  .site-title__link {
+    color: inherit;
+    text-decoration: none;
   }
 
   .site-title:hover {

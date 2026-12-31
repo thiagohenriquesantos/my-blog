@@ -1,4 +1,4 @@
-import type { Language } from '@/i18n/config'
+import { langMap, type Language } from '@/i18n/config'
 import { allLocales, base, defaultLocale } from '@/config'
 import { getLangFromPath } from '@/i18n/lang'
 import { getLocalizedPath } from '@/i18n/path'
@@ -24,13 +24,18 @@ export function getCanonicalUrl(pathname: string, origin: string) {
   return new URL(localizedPath, origin).toString()
 }
 
-export function getAlternateLinks(pathname: string, origin: string) {
+export function getAlternateLinks(
+  pathname: string,
+  origin: string,
+  supportedLangs?: Language[],
+  localizedPaths?: Partial<Record<Language, string>>,
+) {
   const normalizedPath = stripLangPrefix(pathname)
-  return allLocales.map((lang) => {
-    const href = getLocalizedPath(normalizedPath, lang)
+  return (supportedLangs ?? allLocales).map((lang) => {
+    const href = localizedPaths?.[lang] ?? getLocalizedPath(normalizedPath, lang)
     return {
       href: new URL(href, origin).toString(),
-      hreflang: lang === 'zh-tw' ? 'zh-TW' : lang,
+      hreflang: langMap[lang][0],
       lang,
     }
   })

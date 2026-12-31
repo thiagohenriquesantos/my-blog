@@ -11,9 +11,10 @@ import { getTranslatedPostSlug } from '@/utils/content'
  * @returns Path to tag page
  */
 export function getTagPath(tagName: string, lang: Language): string {
+  const encodedTagName = encodeURIComponent(tagName)
   const tagPath = lang === defaultLocale
-    ? `/tags/${tagName}/`
-    : `/${lang}/tags/${tagName}/`
+    ? `/tags/${encodedTagName}/`
+    : `/${lang}/tags/${encodedTagName}/`
 
   return base ? `${base}${tagPath}` : tagPath
 }

@@ -52,10 +52,7 @@ export default defineConfig({
       },
     }),
     sitemap({
-      changefreq: 'weekly',
-      priority: 0.7,
-      lastmod: new Date(),
-      filter: (page) => !page.includes('/og/'), // Exclude OG image pages
+      filter: page => !page.includes('/og/') && !page.endsWith('/search/'),
     }),
     pagefind(),
     Compress({

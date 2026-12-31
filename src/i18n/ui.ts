@@ -5,6 +5,7 @@ interface Translation {
   posts: string
   tags: string
   about: string
+  tagsDescription: string
   toc: string
   search: string
   searchPlaceholder: string
@@ -20,12 +21,14 @@ interface Translation {
 export const ui: Record<'en' | 'pt', Translation> = {
   en: {
     title: 'Thiago Colman',
-    subtitle: 'Full Stack Engineer writing about software, learning and professional growth',
+    subtitle: 'Notes on software, learning, and everyday life',
     description:
-      'Official blog of Thiago Colman, Full Stack Engineer specialized in Ruby on Rails and React. Writing about software engineering, scalable SaaS architecture, clean code, product development, and reflections on learning, communication, decision-making, and professional growth. Practical insights for developers who want to grow technically and personally.',
+      "Thiago Colman's personal blog about software engineering, AI, books, learning, faith, and the everyday questions that connect them.",
     posts: 'Posts',
     tags: 'Tags',
     about: 'About',
+    tagsDescription:
+      'Browse the archive by topic, from software engineering and AI to books, learning, faith, and personal reflections.',
     toc: 'Table of Contents',
     search: 'Search',
     searchPlaceholder: 'Search essays and notes',
@@ -39,12 +42,14 @@ export const ui: Record<'en' | 'pt', Translation> = {
   },
   pt: {
     title: 'Thiago Colman',
-    subtitle: 'Engenheiro Full Stack escrevendo sobre software, aprendizado e crescimento profissional',
+    subtitle: 'Notas sobre software, aprendizado e vida cotidiana',
     description:
-      'Blog oficial de Thiago Colman, Engenheiro Full Stack especializado em Ruby on Rails e React. Escrevendo sobre engenharia de software, arquitetura SaaS escalável, código limpo, desenvolvimento de produto e reflexões sobre aprendizado, comunicação, tomada de decisão e crescimento profissional.',
+      'Blog pessoal de Thiago Colman sobre engenharia de software, inteligência artificial, livros, aprendizado, fé e reflexões sobre o cotidiano.',
     posts: 'Artigos',
     tags: 'Tags',
     about: 'Sobre',
+    tagsDescription:
+      'Explore o arquivo por assunto: engenharia de software, inteligência artificial, livros, aprendizado, fé e reflexões pessoais.',
     toc: 'Sumário',
     search: 'Busca',
     searchPlaceholder: 'Buscar artigos e notas',
